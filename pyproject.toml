@@ -1,0 +1,17 @@
+[project]
+name = "braintrust-tam-demo"
+version = "1.0.0"
+description = "Portfolio demo: bringing an enterprise onto Braintrust. Evals, tracing, release gate and a TAM account view, built on Braintrust's SDK."
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 160
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E731", "E702", "E501", "B008", "B023", "B007", "B905", "UP042", "I001"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

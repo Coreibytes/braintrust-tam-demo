@@ -1,6 +1,6 @@
 # Putting the Northlight agent on Braintrust: an onboarding plan
 
-**Portfolio demo by Habib Ferdous, December 2026.** Northlight is a fictional store and everything here runs on synthetic data. I wrote this the way I would prepare a technical account plan for a customer who already has an agent in production and no way to prove a change is safe. It is built against the Braintrust Python SDK (`braintrust` 0.58, `autoevals`) and the `bt` CLI. The eval and gate run end to end without an account; the logging, dataset and PR-comment paths are written to the SDK and CI action documentation and are covered by tests with stand-ins, **but I have not run them against a live Braintrust project**. Whoever picks this up first should run `make dataset` and a keyed `make eval` and check the first experiment in the UI.
+**Portfolio demo by Habib Ferdous, December 2026.** Northlight is a fictional store and everything here runs on synthetic data. I wrote this the way I would prepare a technical account plan for a customer who already has an agent in production and no way to prove a change is safe. It is built against the Braintrust Python SDK (`braintrust` 0.58, `autoevals`) and the `bt` CLI. The eval and gate run end to end without an account. On 17 December 2026 I also ran the dataset sync, the experiment and production logging with feedback against a real Braintrust project (screenshots on the page); **the PR comment from the GitHub Action has not been run yet**. Next step: store the key as a repository secret and watch the first pull request comment.
 
 
 

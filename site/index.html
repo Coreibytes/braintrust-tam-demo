@@ -82,13 +82,17 @@ ul.t{margin:6px 0 0;padding-left:18px}ul.t li{margin:3px 0}
 <section><h2>The loop I would put in front of a customer</h2><p class="sub">One delivery loop, so evals and tracing are one practice instead of two tools.</p>
 <div class="steps" style="grid-template-columns:repeat(6,1fr)">
 <div class="card"><b>1 Change</b><small>prompt, model or code</small></div><div class="card"><b>2 PR gate</b><small>eval vs baseline, blocks the merge</small></div><div class="card"><b>3 Staging run</b><small>experiment vs main, reviewed</small></div><div class="card"><b>4 Production</b><small>traces, masked, scored inline</small></div><div class="card"><b>5 Feedback</b><small>thumbs, worst conversations</small></div><div class="card"><b>6 Dataset</b><small>failures become cases; a person writes the expectation</small></div></div>
-<p class="note" style="margin-top:10px">Honest scope: the eval, scorers, gate, trace export and masking are real and tested. The Braintrust logging, dataset and PR-comment paths follow the SDK and CI action documentation and are tested with stand-ins; they have not been run against a live project. The account book and production week are synthetic.</p></section></div>
+<p class="note" style="margin-top:10px">Honest scope: the eval, scorers, gate, trace export, masking, dataset sync and production logging with feedback have been run for real against a Braintrust project (screenshots under "Release gate"). The PR comment from Braintrust's GitHub Action has not been run yet. The account book and production week are synthetic.</p></section></div>
 
 <div class="panel" id="p-gate" role="tabpanel" hidden>
 <section><h2>The release gate</h2><p class="sub">Pick a scenario. Each failure is real: a real observation, changed the way a bad prompt or code change would change it, scored by the same scorers.</p>
 <div class="tabs" id="tabs"></div>
 <div class="card"><div class="gate"><div class="badge" id="badge"></div><div class="cats" id="cats"></div></div>
 <div class="story" id="story"></div><div class="pr" id="pr"></div></div></section>
+<section><h2>The same run, in Braintrust</h2><p class="sub">Not a mock-up. This is the experiment from the 17 December run in a Braintrust project: 39 rows, ten scorer columns, and a trace per case. The agent used scripted model replies, so the model name and timings in the trace are placeholders, not a live model.</p>
+<div class="grid2"><figure class="card" style="margin:0"><a href="img/braintrust-experiment.jpg"><img src="img/braintrust-experiment.jpg" alt="Braintrust experiment view with 39 eval rows and per-scorer averages" style="width:100%;border-radius:6px"></a><figcaption class="note">Experiment: one row per case, scorers as columns, all averages visible.</figcaption></figure>
+<figure class="card" style="margin:0"><a href="img/braintrust-trace.jpg"><img src="img/braintrust-trace.jpg" alt="Braintrust trace tree for one case: conversation, guardrail, model call, and ten scorer spans" style="width:100%;border-radius:6px"></a><figcaption class="note">One case as a trace: conversation, guardrail checks, model call with tokens and cost, then the ten scorers.</figcaption></figure></div>
+<p class="note">Also run for real: the 39 cases as a Braintrust dataset, three logged production conversations with a thumbs-down on one, and the same PII masking as the offline run.</p></section>
 <section><h2>What each scorer thinks of each case</h2><p class="sub">39 cases by ten scorers. Grey means the case makes no claim on that dimension, so it is skipped, not counted as a pass. Click a row (or press Enter) for the conversation and its trace.</p>
 <div class="heat"><table id="heat"></table></div><div class="card detail" id="detail" hidden></div></section></div>
 
@@ -124,7 +128,7 @@ ul.t{margin:6px 0 0;padding-left:18px}ul.t li{margin:3px 0}
 <div class="card"><b>Masking twice</b>Redaction when spans are built, and again in the SDK's masking function, tested to show nothing raw leaves.</div>
 <div class="card"><b>Promote, don't auto-add</b>Bad production conversations become candidate cases with no expected value; a policy owner writes it. Keeps the dataset trustworthy.</div></div></section></div>
 
-<footer>Portfolio demo by Habib Ferdous · <a href="https://github.com/Coreibytes/braintrust-tam-demo">code</a> · <a href="https://github.com/Coreibytes/braintrust-tam-demo/blob/main/docs/TAM_ONBOARDING.md">written onboarding plan</a> · agent engine: <a href="https://github.com/Coreibytes/support-agent-evals">support-agent-evals</a>. Customers, usage and production traffic here are synthetic. The offline eval uses scripted model replies, so timings are omitted.</footer>
+<footer>Portfolio demo by Habib Ferdous · <a href="https://github.com/Coreibytes/braintrust-tam-demo">code</a> · <a href="https://github.com/Coreibytes/braintrust-tam-demo/blob/main/docs/TAM_ONBOARDING.md">written onboarding plan</a> · agent engine: <a href="https://github.com/Coreibytes/support-agent-evals">support-agent-evals</a>. The six customers and the production week are synthetic. The eval uses scripted model replies, so model names and timings in the screenshots are placeholders.</footer>
 </main>
 <script data-goatcounter="https://coreibytes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="data.js"></script>

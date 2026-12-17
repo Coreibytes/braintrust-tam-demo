@@ -9,7 +9,8 @@
 ## What is real and what is not
 - Real: the eval on Braintrust's Python SDK (39 cases, ten scorers with failure reasons), the trace exporter, PII masking, dataset sync, production-logging helpers, the CI gate with a regression baseline, and the planted regressions on the page (real observations, changed and re-scored).
 - Synthetic: the six customer accounts and the production week, labelled as such on the page. The account health rules are real code with tests.
-- Not yet run: the live Braintrust logging, dataset and PR-comment paths follow the SDK and CI action documentation and are tested with stand-ins. They have not been run against a live Braintrust project.
+- Run for real (17 December 2026) against a Braintrust project: dataset sync, the experiment with all scorers and traces, and production logging with feedback. Screenshots are on the page.
+- Not yet run: the PR comment from Braintrust's GitHub Action (needs the key stored as a repository secret).
 
 ## The agent
 The agent under test is [Coreibytes/support-agent-evals](https://github.com/Coreibytes/support-agent-evals): a governed support agent (policy engine, RBAC, PII handling, audit, routing, 39 gated evals) with no third-party dependencies. This repo uses it as an engine at a pinned commit, so nothing Braintrust-specific is in the agent's repo.

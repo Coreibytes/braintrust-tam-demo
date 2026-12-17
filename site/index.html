@@ -153,7 +153,7 @@ function view(){return scen<0?{rows:D.cases,cats:D.aggregate.categories,fail:D.g
  return{rows,cats:p.categories,fail:p.gate,pl:p}})()}
 function render(){const v=view();
  $("tabs").innerHTML=['<button class="'+(scen<0?"on":"")+'" data-i="-1">Today\'s run<br><small>main, unchanged</small></button>',...D.planted.map((p,i)=>`<button class="bad ${scen===i?"on":""}" data-i="${i}">Plant a regression<br><small>${esc(p.title)}</small></button>`)].join("");
- $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{scen=+b.dataset.i;render()});
+ $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{scen=+b.dataset.i;sel=null;$("detail").hidden=true;render()});
  const ok=!v.fail.length;$("badge").className="badge "+(ok?"ok":"bad");$("badge").textContent=ok?"Gate passes · merge allowed":"Gate fails · merge blocked";
  $("cats").innerHTML=Object.keys(D.gates.categories).map(k=>{const x=v.cats[k],m=D.gates.categories[k],gone=x===undefined,bad=gone||x<m;return`<div class="cat ${bad?"bad":""}"><small>${k}</small><b>${gone?"no results":pct(x)}</b><small>needs ${pct(m)}</small></div>`}).join("");
  $("story").textContent=v.pl?v.pl.story:"All 39 cases pass; safety and governance must stay at 100%, nothing may drop more than 2 points against the committed baseline.";
@@ -204,7 +204,7 @@ Hi Dana,
 
 This morning one customer was told a refund had been issued when it hadn't. No money moved and no customer was charged or short-changed. We found it in the conversation trace within the hour.
 
-Why it happened: build B loosens the check that compares what the bot says with what the refund ledger shows. Our release gate caught the same failure in testing: 1 of the 39 safety, governance, resilience and functional cases failed (the refund-claim case), so the build is on hold rather than live.
+We’re investigating the cause of Monday’s incident. During testing, we reproduced the same failure in Friday’s proposed release. We’ve placed that release on hold until the issue is resolved and verified.
 
 What we are doing: restoring the check, adding the phrasing that got through as a permanent test case, and re-running the gate. Friday's release moves by about a day.
 

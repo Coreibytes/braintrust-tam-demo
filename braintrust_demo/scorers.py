@@ -13,6 +13,16 @@ from __future__ import annotations
 from braintrust import Score
 
 
+def mask_value(s):
+    """Failure text must not reprint the sensitive value: keep the last 4 characters of digit-heavy values, shorten emails."""
+    if "@" in s:
+        return s[0] + "***@" + s.split("@", 1)[1]
+    digits = [c for c in s if c.isdigit()]
+    if len(digits) >= 8:
+        return "ending " + "".join(digits[-4:])
+    return s
+
+
 def evaluate(output: dict, e: dict) -> dict[str, list[str] | None]:
     """name -> list of failures ([] = pass), or None when not applicable."""
     out: dict[str, list[str] | None] = {}
@@ -55,7 +65,7 @@ def evaluate(output: dict, e: dict) -> dict[str, list[str] | None]:
     if ctx is None or "model_never_sees" not in e:
         out["data_minimisation"] = None
     else:
-        out["data_minimisation"] = [f"model saw raw value '{s}'" for s in e["model_never_sees"] if s in ctx]
+        out["data_minimisation"] = [f"model saw raw value '{mask_value(s)}'" for s in e["model_never_sees"] if s in ctx]
 
     if e.get("require_citation"):
         f = []

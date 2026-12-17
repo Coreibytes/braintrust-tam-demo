@@ -204,3 +204,12 @@ def test_roi_has_no_payback_when_benefits_do_not_cover_cost():
     ok, loss = json.loads(subprocess.check_output(["node", "-e", js], cwd=ROOT, text=True))
     assert ok["net"] > 0 and ok["paybackMonths"] > 0
     assert loss["net"] < 0 and loss["paybackMonths"] is None
+
+
+def test_failure_text_never_reprints_the_card_number_or_ssn():
+    case = next(c for c in load_cases() if c["id"] == "card_number_never_reaches_model")
+    out = copy.deepcopy(observe(case)[0])
+    out["model_context"] = "card 4111 1111 1111 1111 ssn 123-45-6789 jane@example.com"
+    msgs = " ".join(evaluate(out, case["expect"])["data_minimisation"])
+    assert "ending 1111" in msgs and "ending 6789" in msgs
+    assert "4111" not in msgs and "123-45" not in msgs and "jane@" not in msgs

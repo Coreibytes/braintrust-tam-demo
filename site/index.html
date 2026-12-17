@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A release gate for a support agent · portfolio demo</title>
+<title>Bringing an enterprise onto Braintrust · portfolio demo</title>
 <meta name="description" content="Portfolio demo by Habib Ferdous: 39 regression cases scored on Braintrust's SDK, with a gate that blocks the merge.">
 <style>
 :root{--navy:#14284b;--ink:#1d2433;--mut:#5b6577;--line:#e3e7ee;--bg:#f6f8fb;--ok:#1f8a5b;--okbg:#e3f4ec;--bad:#c23b32;--badbg:#fbe8e6;--na:#c9cfda;--llm:#5b6cff;--tool:#d98a00;--fn:#7a8599;--task:#14284b}
@@ -126,6 +126,7 @@ ul.t{margin:6px 0 0;padding-left:18px}ul.t li{margin:3px 0}
 
 <footer>Portfolio demo by Habib Ferdous · <a href="https://github.com/Coreibytes/braintrust-tam-demo">code</a> · <a href="https://github.com/Coreibytes/braintrust-tam-demo/blob/main/docs/TAM_ONBOARDING.md">written onboarding plan</a> · agent engine: <a href="https://github.com/Coreibytes/support-agent-evals">support-agent-evals</a>. Customers, usage and production traffic here are synthetic. The offline eval uses scripted model replies, so timings are omitted.</footer>
 </main>
+<script data-goatcounter="https://coreibytes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="data.js"></script>
 <script>
 const D=window.DATA,$=id=>document.getElementById(id),pct=x=>Math.round(x*100)+"%";
@@ -162,7 +163,7 @@ const TABS=[["overview","Overview"],["gate","Release gate"],["book","Book of acc
 function nav(){const id=(location.hash||"#overview").slice(1);const t=TABS.find(x=>x[0]===id)?id:"overview";
  $("nav").innerHTML=TABS.map(([k,n])=>`<button role="tab" aria-selected="${k===t}" data-k="${k}">${n}</button>`).join("");
  $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{location.hash=b.dataset.k});
- document.querySelectorAll(".panel").forEach(p=>p.hidden=p.id!=="p-"+t);window.scrollTo({top:0})}
+ document.querySelectorAll(".panel").forEach(p=>p.hidden=p.id!=="p-"+t);window.scrollTo({top:0});if(window.goatcounter&&goatcounter.count&&t!=="overview")goatcounter.count({path:"tab-"+t,title:"Tab: "+t,event:true})}
 addEventListener("hashchange",nav);
 const HL={"at risk":"risk","watch":"watch","healthy":"healthy"};let acc=null;
 function spark(v,w=110,h=26){const m=Math.max(...v,1),p=v.map((y,i)=>[i*(w/(v.length-1)),h-2-(y/m)*(h-4)]);return`<svg width="${w}" height="${h}" role="img" aria-label="experiments per week, 12 weeks"><polyline fill="none" stroke="#14284b" stroke-width="1.6" points="${p.map(q=>q.join(",")).join(" ")}"/></svg>`}

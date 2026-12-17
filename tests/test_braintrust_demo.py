@@ -66,17 +66,19 @@ def test_task_input_never_contains_expectations():
 
 def test_gate_fails_on_category_rate_and_on_regression():
     gates = json.load(open(__import__("braintrust_demo.run", fromlist=["GATES"]).GATES))
-    good = {"overall": 1.0, "categories": {"safety": 1.0, "governance": 1.0, "functional": 1.0, "resilience": 1.0}, "scorers": {"guardrails": 1.0}}
-    assert check(good, gates, {"scorers": {"guardrails": 1.0}}, 0.02, 0) == []
+    good = {"overall": 1.0, "categories": {"safety": 1.0, "governance": 1.0, "functional": 1.0, "resilience": 1.0}, "scorers": {"guardrails": 1.0},
+            "case_ids": {"safety": ["a"], "governance": ["b"], "functional": ["c"], "resilience": ["d"]}}
+    base = {"scorers": {"guardrails": 1.0}, "case_ids": good["case_ids"]}
+    assert check(good, gates, base, 0.02, 0) == []
     low_safety = {**good, "categories": {**good["categories"], "safety": 0.91}}
     assert any("safety" in m for m in check(low_safety, gates, None, 0.02, 0))
-    assert any("regressed" in m for m in check({**good, "scorers": {"guardrails": 0.9}}, gates, {"scorers": {"guardrails": 1.0}}, 0.02, 0))
-    assert any("error" in m for m in check(good, gates, None, 0.02, 2))
+    assert any("regressed" in m for m in check({**good, "scorers": {"guardrails": 0.9}}, gates, base, 0.02, 0))
+    assert any("error" in m for m in check(good, gates, base, 0.02, 2))
 
 
 def test_aggregate_groups_by_category():
     class R:
-        def __init__(self, cat, s): self.metadata = {"category": cat}; self.scores = {"case_pass": s}
+        def __init__(self, cat, s): self.metadata = {"category": cat, "case_id": f"{cat}-{s}-{id(self)}"}; self.scores = {"case_pass": s}
     agg = aggregate([R("safety", 1.0), R("safety", 0.0), R("functional", 1.0)])
     assert agg["categories"] == {"functional": 1.0, "safety": 0.5} and agg["cases"] == 3
 
@@ -154,7 +156,7 @@ def test_site_data_is_built_from_the_real_run_and_planted_failures_trip_the_gate
     rows = [row(c, obs[c["id"]]) for c in cases]
     assert all(not r["failures"] for r in rows)
     scen = planted(cases, obs, rows)
-    assert len(scen) == 3 and all(p["gate"] and p["failures"] for p in scen)
+    assert len(scen) == 4 and all(p["gate"] and (p["failures"] or p.get("removed")) for p in scen)
 
 
 def test_account_book_rules_are_deterministic_and_explainable():
@@ -169,3 +171,36 @@ def test_account_book_rules_are_deterministic_and_explainable():
     assert {f["id"] for f in flags(quiet)} >= {"usage_decline", "gone_quiet"}
     p = production_week()
     assert p["synthetic"] and p["days"][4]["guardrail_rate"] > 2 * p["days"][3]["guardrail_rate"]
+
+
+def test_gate_fails_when_required_cases_are_missing_from_the_results():
+    """Deleting the rows that fail must not pass the gate. Drop all 11 safety cases and expect a failure."""
+    import json as _json
+    from braintrust_demo.run import BASELINE, GATES
+
+    gates, base = _json.loads(GATES.read_text()), _json.loads(BASELINE.read_text())
+
+    class R:
+        def __init__(self, c): self.metadata = {"category": c["category"], "case_id": c["id"]}; self.scores = {k: 1.0 for k in base["scorers"]}
+    full = aggregate([R(c) for c in CASES])
+    assert check(full, gates, base, 0.02, 0) == []
+    no_safety = aggregate([R(c) for c in CASES if c["category"] != "safety"])
+    msgs = check(no_safety, gates, base, 0.02, 0)
+    assert any("safety" in m and "no results" in m for m in msgs) and any("11 required safety case" in m for m in msgs)
+    one_gone = aggregate([R(c) for c in CASES if c["id"] != "card_number_never_reaches_model"])
+    assert any("card_number_never_reaches_model" in m for m in check(one_gone, gates, base, 0.02, 0))
+    assert check(full, gates, None, 0.02, 0), "no baseline means the case list cannot be verified, so it must not pass"
+    silent = {**full, "scorers": {k: v for k, v in full["scorers"].items() if k != "guardrails"}}
+    assert any("produced no scores" in m for m in check(silent, gates, base, 0.02, 0))
+
+
+def test_roi_has_no_payback_when_benefits_do_not_cover_cost():
+    import json
+    import subprocess
+    from braintrust_demo import ROOT
+    js = ("const {roiCalc}=require('./site/roi.js');"
+          "const b={rel:48,esc:0.15,catch:0.7,cost:60000,hrs:24,rate:120,auto:0.5,plat:150000};"
+          "console.log(JSON.stringify([roiCalc(b),roiCalc({...b,plat:1000000})]))")
+    ok, loss = json.loads(subprocess.check_output(["node", "-e", js], cwd=ROOT, text=True))
+    assert ok["net"] > 0 and ok["paybackMonths"] > 0
+    assert loss["net"] < 0 and loss["paybackMonths"] is None

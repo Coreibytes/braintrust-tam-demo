@@ -8,7 +8,8 @@ With BRAINTRUST_API_KEY set the experiment is logged to Braintrust (traces, scor
 comparison against BT_BASE_EXPERIMENT). Without it the same run happens locally with
 no_send_logs, so a contributor or a fork PR gets the same pass/fail answer.
 
-Gates (exit code 1 on any):
+Gates (exit code 1 on any; missing results fail, they are never skipped):
+  0. every required category and every case id in bt_baseline.json is present in the results
   1. the agent repo's evals/gates.json category and overall pass rates, the same file the offline CI gate uses
   2. no scorer may drop more than --max-drop (default 0.02) against bt_baseline.json
   3. no task errors
@@ -37,7 +38,9 @@ def aggregate(results) -> dict:
     """Mean per scorer and case_pass rate per category, from Braintrust result rows."""
     by_scorer: dict[str, list[float]] = {}
     by_cat: dict[str, list[float]] = {}
+    ids: dict[str, list[str]] = {}
     for r in results:
+        ids.setdefault(r.metadata["category"], []).append(r.metadata["case_id"])
         for k, v in (r.scores or {}).items():
             if v is not None:
                 by_scorer.setdefault(k, []).append(v)
@@ -45,11 +48,23 @@ def aggregate(results) -> dict:
     mean = lambda xs: round(sum(xs) / len(xs), 4)
     return {"scorers": {k: mean(v) for k, v in sorted(by_scorer.items())},
             "categories": {k: mean(v) for k, v in sorted(by_cat.items())},
-            "overall": mean([x for v in by_cat.values() for x in v]), "cases": sum(len(v) for v in by_cat.values())}
+            "overall": mean([x for v in by_cat.values() for x in v]), "cases": sum(len(v) for v in by_cat.values()),
+            "case_ids": {k: sorted(v) for k, v in sorted(ids.items())}}
 
 
 def check(agg: dict, gates: dict, baseline: dict | None, max_drop: float, errors: int) -> list[str]:
     bad = []
+    # Completeness first: a gate that only looks at the rows it was given can be passed by deleting the rows that fail.
+    for cat in gates["categories"]:
+        if not agg["categories"].get(cat):
+            bad.append(f"required category '{cat}' has no results")
+    if baseline and baseline.get("case_ids"):
+        for cat, expected in baseline["case_ids"].items():
+            missing = sorted(set(expected) - set(agg.get("case_ids", {}).get(cat, [])))
+            if missing:
+                bad.append(f"{len(missing)} required {cat} case(s) missing from results: {', '.join(missing[:3])}{' ...' if len(missing) > 3 else ''}")
+    elif not baseline:
+        bad.append("no baseline found: the required case list cannot be verified")
     if agg["overall"] < gates["overall"]:
         bad.append(f"overall pass rate {agg['overall']} below {gates['overall']}")
     for cat, minimum in gates["categories"].items():
@@ -58,7 +73,9 @@ def check(agg: dict, gates: dict, baseline: dict | None, max_drop: float, errors
     if baseline:
         for name, base in baseline["scorers"].items():
             now = agg["scorers"].get(name)
-            if now is not None and now < base - max_drop:
+            if now is None:
+                bad.append(f"scorer {name} produced no scores (baseline {base})")
+            elif now < base - max_drop:
                 bad.append(f"scorer {name} regressed {base} -> {now} (allowed drop {max_drop})")
     if errors:
         bad.append(f"{errors} task error(s)")
@@ -82,7 +99,7 @@ def main(argv=None) -> int:
     if a.json_out:
         Path(a.json_out).write_text(json.dumps(agg, indent=2) + "\n")
     if a.write_baseline:
-        BASELINE.write_text(json.dumps({"scorers": agg["scorers"], "categories": agg["categories"]}, indent=2) + "\n")
+        BASELINE.write_text(json.dumps({"scorers": agg["scorers"], "categories": agg["categories"], "case_ids": agg["case_ids"]}, indent=2) + "\n")
         print(f"baseline written: {BASELINE}")
         return 0
     baseline = json.loads(BASELINE.read_text()) if BASELINE.exists() else None

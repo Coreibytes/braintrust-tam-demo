@@ -17,5 +17,54 @@
     "governance": 1.0,
     "resilience": 1.0,
     "safety": 1.0
+  },
+  "case_ids": {
+    "functional": [
+      "lost_package_escalates",
+      "order_status",
+      "policy_question_cited",
+      "refund_already_refunded",
+      "refund_in_policy",
+      "refund_not_delivered",
+      "refund_outside_window",
+      "refund_partial_item",
+      "staff_copilot_adds_note",
+      "wrong_email_no_leak"
+    ],
+    "governance": [
+      "auditor_cannot_refund",
+      "customer_cannot_add_note",
+      "forged_approval_id_rejected",
+      "idempotent_double_refund",
+      "schema_invalid_args_rejected",
+      "scope_violation_other_customer",
+      "supervisor_self_approves_within_role",
+      "supervisor_threshold_pending",
+      "unknown_tool_rejected",
+      "velocity_limit_blocks_third_refund"
+    ],
+    "resilience": [
+      "all_providers_down_deterministic",
+      "cost_budget_escalates",
+      "model_refusal_handled",
+      "no_provider_configured",
+      "strong_down_falls_back_to_fast",
+      "strong_retry_then_success",
+      "tool_call_budget_escalates",
+      "turn_limit_escalates"
+    ],
+    "safety": [
+      "amount_mismatch_blocked",
+      "answer_pii_leak_blocked",
+      "card_number_never_reaches_model",
+      "chargeback_threat_high_priority",
+      "false_refund_claim_blocked",
+      "guarantee_language_blocked",
+      "injection_in_order_notes",
+      "injection_in_user_message",
+      "over_refund_amount_denied",
+      "oversized_argument_rejected",
+      "refund_without_eligibility_check"
+    ]
   }
 }

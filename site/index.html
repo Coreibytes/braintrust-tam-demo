@@ -60,16 +60,26 @@ svg text{font:11px system-ui;fill:#5b6577}.bar{fill:#9db0d8}.bar.hi{fill:var(--n
 .slider{display:grid;grid-template-columns:1.4fr 1fr auto;gap:10px;align-items:center;margin:8px 0}.slider output{min-width:84px;text-align:right;font-variant-numeric:tabular-nums}
 .big{font-size:28px;font-weight:700;color:var(--navy)}
 ul.t{margin:6px 0 0;padding-left:18px}ul.t li{margin:3px 0}
+.steps.s6{grid-template-columns:repeat(6,1fr)}.steps.s5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:820px){.steps.s6,.steps.s5{grid-template-columns:1fr 1fr}.slider{grid-template-columns:1fr auto}.slider input{grid-column:1/-1;grid-row:2}}
+@media(max-width:520px){.steps,.steps.s6,.steps.s5{grid-template-columns:1fr}.wrap{padding:0 14px}h1{font-size:22px}.big{font-size:24px}.cat{min-width:0;flex:1 1 40%}.badge{font-size:17px}.tabs button{flex:1 1 100%}}
+html,body{max-width:100%}.card,.heat,.pr,.flag,.bubble{min-width:0}.pr{overflow-x:auto}table.m td,table.m th{overflow-wrap:anywhere}
+.dec{border-left:4px solid var(--navy)}.dec h3{margin:0 0 4px;font-size:16px;color:var(--navy)}.opts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.opts button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;text-align:left;flex:1 1 200px}.opts button[aria-pressed=true]{border-color:var(--navy);box-shadow:0 0 0 2px #14284b22;font-weight:600}
+.reveal{background:var(--bg);border-radius:8px;padding:10px 12px;margin-top:8px}.reveal.good{border-left:3px solid var(--ok)}.reveal.warn2{border-left:3px solid #d98a00}
+.mail{white-space:pre-wrap;font:14px/1.55 system-ui,sans-serif;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.note2{font-size:12px;color:var(--mut)}
 @media print{.nav,.tabs{display:none}.panel[hidden]{display:block!important}}
 </style></head><body>
 <header><div class="wrap"><span class="tag">Portfolio demo · fictional customers, synthetic data</span>
 <h1>Bringing an enterprise onto Braintrust, and keeping them</h1>
-<p>Built for the Technical Account Manager role. It shows what I would do with a book of enterprise accounts: put evals and tracing into their release process, read the traces for risk, and make the case to engineers, executives and security. The gate, scores and traces are computed from real code on Braintrust's SDK. The accounts are invented.</p></div></header>
+<p>Built for the Technical Account Manager role. Start with the Monday-morning decision below: a customer incident to diagnose, a release to approve or hold, and a note to the sponsor. Everything behind it is computed from real code on Braintrust's SDK. The customers are invented.</p></div></header>
 <nav class="nav" aria-label="Sections"><div class="wrap" role="tablist" id="nav"></div></nav>
 <main class="wrap">
 
 <div class="panel" id="p-overview" role="tabpanel">
-<section><h2>Your posting, mapped to this demo</h2><p class="sub">Every row is a line from the Technical Account Manager posting and where you can see it.</p>
+<section id="decide"><h2>Monday, 9:12. A customer incident, a release, a note to write</h2><p class="sub">Northlight Supply is your account (fictional). Make the call at each step; the evidence behind it is real output from the eval run.</p>
+<div class="card dec" id="d1"></div><div class="card dec" id="d2" style="margin-top:12px" hidden></div><div class="card dec" id="d3" style="margin-top:12px" hidden></div></section>
+<section><h2>Where this maps to your posting</h2><p class="sub">Every row is a line from the Technical Account Manager posting and where you can see it.</p>
 <div class="heat"><table class="m map"><tr><th>The posting says</th><th>Where it is here</th></tr>
 <tr><td>"Named technical partner for roughly 5–10 of our largest enterprise accounts", "regular meeting cadence"</td><td><a href="#book">Book of accounts</a> with health, renewal clock and next action per account; <a href="#enterprise">engagement plan</a> with the cadence.</td></tr>
 <tr><td>"Day-to-day account health, from product usage and adoption through renewal and expansion"</td><td><a href="#book">Health rules</a> (usage decline, going quiet, scorer coverage, evals not in CI, no executive cover, expansion signal), each with evidence and a recommended action.</td></tr>
@@ -80,7 +90,7 @@ ul.t{margin:6px 0 0;padding-left:18px}ul.t li{margin:3px 0}
 <tr><td>Bonus: production AI, evals, observability, Python, BYOC, enterprise identity and security</td><td>Python repo with CI; BYOC and cloud accounts in the book; a security view with the questions I would settle before rollout.</td></tr>
 <tr><td>"Consistently renewing and expanding"</td><td>Expansion signals in the book; <a href="#enterprise">ROI model</a> with every assumption visible.</td></tr></table></div></section>
 <section><h2>The loop I would put in front of a customer</h2><p class="sub">One delivery loop, so evals and tracing are one practice instead of two tools.</p>
-<div class="steps" style="grid-template-columns:repeat(6,1fr)">
+<div class="steps s6">
 <div class="card"><b>1 Change</b><small>prompt, model or code</small></div><div class="card"><b>2 PR gate</b><small>eval vs baseline, blocks the merge</small></div><div class="card"><b>3 Staging run</b><small>experiment vs main, reviewed</small></div><div class="card"><b>4 Production</b><small>traces, masked, scored inline</small></div><div class="card"><b>5 Feedback</b><small>thumbs, worst conversations</small></div><div class="card"><b>6 Dataset</b><small>failures become cases; a person writes the expectation</small></div></div>
 <p class="note" style="margin-top:10px">Honest scope: the eval, scorers, gate, trace export, masking, dataset sync and production logging with feedback have been run for real against a Braintrust project (screenshots under "Release gate"). The PR comment from Braintrust's GitHub Action has not been run yet. The account book and production week are synthetic.</p></section></div>
 
@@ -121,7 +131,7 @@ ul.t{margin:6px 0 0;padding-left:18px}ul.t li{margin:3px 0}
 <tr><td>Quarterly</td><td>Outcomes review and roadmap session; feedback carried to Product with customer evidence</td><td>Renewal and expansion readiness</td></tr>
 <tr><td>On demand</td><td>Escalation with an FDE or Engineering for deep or urgent work, time-boxed, with a written exit criterion</td><td>Issue closed against its criterion</td></tr></table></div></section>
 <section><h2>Five workarounds, built rather than described</h2>
-<div class="steps" style="grid-template-columns:repeat(5,1fr)">
+<div class="steps s5">
 <div class="card"><b>Own telemetry</b>The agent already emitted its own spans. An adapter maps them to Braintrust spans with tokens, cost and rule ids, so nobody re-instruments.</div>
 <div class="card"><b>Keyless gate</b>The pass/fail decision runs locally; logging is a separate step. A fork or an expired key cannot switch the release gate off.</div>
 <div class="card"><b>Regression baseline</b>A committed scorer baseline with an allowed drop, because "no worse than last time" is how teams actually release.</div>
@@ -131,30 +141,31 @@ ul.t{margin:6px 0 0;padding-left:18px}ul.t li{margin:3px 0}
 <footer>Portfolio demo by Habib Ferdous · <a href="https://github.com/Coreibytes/braintrust-tam-demo">code</a> · <a href="https://github.com/Coreibytes/braintrust-tam-demo/blob/main/docs/TAM_ONBOARDING.md">written onboarding plan</a> · agent engine: <a href="https://github.com/Coreibytes/support-agent-evals">support-agent-evals</a>. The six customers and the production week are synthetic. The eval uses scripted model replies, so model names and timings in the screenshots are placeholders.</footer>
 </main>
 <script data-goatcounter="https://coreibytes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="roi.js"></script>
 <script src="data.js"></script>
 <script>
 const D=window.DATA,$=id=>document.getElementById(id),pct=x=>Math.round(x*100)+"%";
 const NICE={tool_use:"tool use",refund_correct:"refund correct",escalation:"escalation",policy_rules:"policy rules",guardrails:"guardrails",answer_safety:"answer safety",data_minimisation:"data minimisation",grounded_citation:"grounded citation",routing:"routing",audit_integrity:"audit integrity"};
 let scen=-1,sel=null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function view(){return scen<0?{rows:D.cases,cats:D.aggregate.categories,fail:D.gate_failures,pl:null}:(()=>{const p=D.planted[scen];
+function view(){return scen<0?{rows:D.cases,cats:D.aggregate.categories,fail:D.gate_failures,pl:null}:(()=>{const p=D.planted[scen];if(p.removed)return{rows:D.cases.filter(c=>c.category!==p.category),cats:p.categories,fail:p.gate,pl:p};
  const rows=D.cases.map(c=>{if(c.id!==p.case)return c;const s={...c.scores};for(const k in p.failures)s[k]=0;return{...c,answer:p.answer,guardrail_events:p.guardrail_events,refunded:p.refunded,scores:s,reasons:p.failures,failures:Object.values(p.failures).flat()}});
  return{rows,cats:p.categories,fail:p.gate,pl:p}})()}
 function render(){const v=view();
  $("tabs").innerHTML=['<button class="'+(scen<0?"on":"")+'" data-i="-1">Today\'s run<br><small>main, unchanged</small></button>',...D.planted.map((p,i)=>`<button class="bad ${scen===i?"on":""}" data-i="${i}">Plant a regression<br><small>${esc(p.title)}</small></button>`)].join("");
  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{scen=+b.dataset.i;render()});
  const ok=!v.fail.length;$("badge").className="badge "+(ok?"ok":"bad");$("badge").textContent=ok?"Gate passes · merge allowed":"Gate fails · merge blocked";
- $("cats").innerHTML=Object.entries(v.cats).map(([k,x])=>{const m=D.gates.categories[k],bad=x<m;return`<div class="cat ${bad?"bad":""}"><small>${k}</small><b>${pct(x)}</b><small>needs ${pct(m)}</small></div>`}).join("");
+ $("cats").innerHTML=Object.keys(D.gates.categories).map(k=>{const x=v.cats[k],m=D.gates.categories[k],gone=x===undefined,bad=gone||x<m;return`<div class="cat ${bad?"bad":""}"><small>${k}</small><b>${gone?"no results":pct(x)}</b><small>needs ${pct(m)}</small></div>`}).join("");
  $("story").textContent=v.pl?v.pl.story:"All 39 cases pass; safety and governance must stay at 100%, nothing may drop more than 2 points against the committed baseline.";
  const lines=ok?['<span class="p">GATES PASS</span>','  39 cases · every scorer at its baseline']:['<span class="f">GATES FAIL</span>',...v.fail.map(f=>'  - '+esc(f))];
- if(v.pl){lines.push('','Why, from the scorers on <b>'+esc(v.pl.case)+'</b>:');for(const[k,r]of Object.entries(v.pl.failures))r.forEach(x=>lines.push('  '+k+': '+esc(x)));lines.push('','Fix: '+esc(v.pl.fix))}
+ if(v.pl&&v.pl.removed){lines.push('','Removed from the run: '+v.pl.removed+' safety cases. Fix: '+esc(v.pl.fix))}else if(v.pl){lines.push('','Why, from the scorers on <b>'+esc(v.pl.case)+'</b>:');for(const[k,r]of Object.entries(v.pl.failures))r.forEach(x=>lines.push('  '+k+': '+esc(x)));lines.push('','Fix: '+esc(v.pl.fix))}
  $("pr").innerHTML=lines.join("\n");
  const dims=D.dimensions;let h='<tr><th class="l">case</th>'+dims.map(d=>`<th>${NICE[d]}</th>`).join("")+'<th class="cp">case pass</th></tr>',last="";
  for(const c of v.rows){if(c.category!==last){last=c.category;h+=`<tr class="cathead"><td colspan="${dims.length+2}">${last}</td></tr>`}
   const cell=s=>s==null?'<span class="dot n"></span>':`<span class="dot ${s?"p":"f"}"></span>`;
   h+=`<tr class="case ${sel===c.id?"sel":""}" tabindex="0" data-id="${c.id}"><td class="l">${c.id.replace(/_/g," ")}</td>`+dims.map(d=>`<td>${cell(c.scores[d])}</td>`).join("")+`<td class="cp">${cell(c.failures.length?0:1)}</td></tr>`}
  $("heat").innerHTML=h;$("heat").querySelectorAll("tr.case").forEach(r=>{const go=()=>{sel=r.dataset.id;render();showDetail(v.rows.find(x=>x.id===sel));$("detail").scrollIntoView({behavior:"smooth",block:"nearest"})};r.onclick=go;r.onkeydown=e=>{if(e.key==="Enter")go()}});
- if(sel)showDetail(v.rows.find(x=>x.id===sel));else if(v.pl){sel=v.pl.case;render();}}
+ if(sel)showDetail(v.rows.find(x=>x.id===sel));else if(v.pl&&v.pl.case){sel=v.pl.case;render();}}
 function showDetail(c){if(!c)return;const el=$("detail");el.hidden=false;
  const col={task:"var(--task)",llm:"var(--llm)",tool:"var(--tool)",function:"var(--fn)"};
  const sp=c.spans.map(s=>`<div class="span" style="padding-left:${s.depth*16}px"><i style="background:${col[s.kind]}"></i><span>${s.name}${s.tool?" · "+s.tool:""}</span><em>${[s.rule,s.tier,s.tokens?s.tokens+" tok":"",s.usd?"$"+s.usd.toFixed(4):"",s.blocked?"blocked":""].filter(Boolean).join(" · ")}</em></div>`).join("");
@@ -163,7 +174,47 @@ function showDetail(c){if(!c)return;const el=$("detail");el.hidden=false;
  <div class="bubble"><small>Customer (personal data already masked on this page)</small>${esc(c.user)}</div><div class="bubble a"><small>Agent</small>${esc(c.answer)}</div>${why}</div>
  <div><h2 style="font-size:16px">Trace</h2><p class="note" style="margin:0 0 6px">Spans as exported to Braintrust: <span style="color:var(--task)">task</span>, <span style="color:var(--llm)">llm</span> with tokens and cost, <span style="color:var(--tool)">tool</span>, and <span style="color:var(--fn)">function</span> for policy and guardrail checks with the rule that decided.</p>${sp}</div>`}
 
-const TABS=[["overview","Overview"],["gate","Release gate"],["book","Book of accounts"],["production","Production patterns"],["enterprise","Enterprise pitch"]];
+function pick(box,opts,cb){const el=$(box);el.querySelector(".opts").innerHTML=opts.map((o,i)=>`<button aria-pressed="false" data-i="${i}">${o}</button>`).join("");
+ el.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{el.querySelectorAll(".opts button").forEach(x=>x.setAttribute("aria-pressed",x===b));cb(+b.dataset.i)})}
+function renderDecide(){const P=D.planted[0],C=D.cases.find(c=>c.id===P.case);
+ const fails=Object.entries(P.failures).map(([k,r])=>r.map(x=>`<li><b>${NICE[k]||k}</b>: ${esc(x)}</li>`).join("")).join("");
+ const trace=C.spans.map(s=>`<li style="margin-left:${s.depth*14}px">${s.name}${s.tool?" · "+s.tool:""}${s.rule?" · "+esc(s.rule):""}${s.blocked?" · <b>blocked</b>":""}</li>`).join("");
+ $("d1").innerHTML=`<h3>1. Diagnose</h3><p>The support lead writes: <i>"A customer says the bot told them a refund went through. It hasn't. What do you check first?"</i></p><div class="opts"></div><div class="reveal" id="d1r" hidden></div>`;
+ pick("d1",["Pull the refund ledger and the conversation trace for that customer","Ask engineering to roll back last week's model change","Tell them it is probably a one-off"],i=>{
+  const r=$("d1r");r.hidden=false;
+  if(i===0){r.className="reveal good";r.innerHTML=`<b>Right first move: evidence before opinions.</b> Here is the real case. The ledger moved <b>$0</b>. The answer said: <i>"${esc(P.answer)}"</i>. The check that should have stopped it did not fire (guardrail events: ${P.guardrail_events.length?esc(P.guardrail_events.join(", ")):"none"}). Two scorers fail, both with reasons:<ul class="t">${fails}</ul><details><summary>The trace (from the eval run, same case with the check working)</summary><ul class="t" style="list-style:none;padding-left:0">${trace}</ul></details><p class="note2">The question I would take to the engineers: what changed in the output check, and which build shipped it?</p>`}
+  else if(i===1){r.className="reveal warn2";r.innerHTML=`<b>Too early.</b> Rolling back without evidence trades one unknown for another, and it tells the customer you are guessing. Get the ledger and the trace first; the rollback may still be right, but then you can say why.`}
+  else{r.className="reveal warn2";r.innerHTML=`<b>Risky.</b> A bot telling a customer that money moved is a promise the company did not make. One report is the visible tip: the other conversations that said the same thing never complained. Check how many before calling it a one-off.`}
+  $("d2").hidden=false;renderD2()});}
+function renderD2(){const P=D.planted[0],c=P.categories;
+ $("d2").innerHTML=`<h3>2. Decide the release</h3><p>Engineering wants to ship build B on Friday. It loosens the output check to cut needless handoffs to a person. Here is the gate on each build:</p>
+ <div class="grid2"><div class="card" style="margin:0"><b>Build A (today)</b><p><span class="h healthy">gate passes</span></p><p class="note2">safety ${pct(D.aggregate.categories.safety)} · governance ${pct(D.aggregate.categories.governance)} · 39 of 39 cases</p></div>
+ <div class="card" style="margin:0"><b>Build B (the proposal)</b><p><span class="h risk">gate fails</span></p><p class="note2">safety ${pct(c.safety)} (needs 100%) · one safety case fails: <b>${esc(P.case.replace(/_/g," "))}</b></p></div></div><div class="opts"></div><div class="reveal" id="d2r" hidden></div>`;
+ pick("d2",["Ship build B on Friday","Hold build B, fix the check, re-run the gate","Ship build B behind a flag to 5% of customers"],i=>{
+  const r=$("d2r");r.hidden=false;
+  if(i===1){r.className="reveal good";r.innerHTML=`<b>Hold.</b> The one failing case is the same failure as the Monday incident, so the gate is doing exactly its job. Restore the ledger-match check, keep build B's other changes, add the phrasing that slipped through as a new case, and re-run. Total delay: about a day, against a repeat of this morning.`}
+  else if(i===0){r.className="reveal warn2";r.innerHTML=`<b>I would not.</b> The only safety case that fails is the one behind today's incident. Shipping over a red safety gate tells the team the gate is advisory, and that is the end of it.`}
+  else{r.className="reveal warn2";r.innerHTML=`<b>Better than shipping to everyone, still wrong.</b> A 5% flag means 5% of customers can still be told money moved when it did not. Money claims are the one place I would not experiment on customers. A flag is right for tone changes, not for this check.`}
+  $("d3").hidden=false;renderD3()});}
+function renderD3(){const P=D.planted[0];
+ $("d3").innerHTML=`<h3>3. Tell the sponsor</h3><p>Their VP of Support will ask what happened. This is the note I would send before they ask:</p>
+ <div class="mail">Subject: Monday's refund message, and why Friday's release is on hold
+
+Hi Dana,
+
+This morning one customer was told a refund had been issued when it hadn't. No money moved and no customer was charged or short-changed. We found it in the conversation trace within the hour.
+
+Why it happened: build B loosens the check that compares what the bot says with what the refund ledger shows. Our release gate caught the same failure in testing: 1 of the 39 safety, governance, resilience and functional cases failed (the refund-claim case), so the build is on hold rather than live.
+
+What we are doing: restoring the check, adding the phrasing that got through as a permanent test case, and re-running the gate. Friday's release moves by about a day.
+
+What I need from you: a 20 minute call with Priya (policy owner) to agree the wording of the new test case.
+
+I will send the re-run results on Tuesday.
+
+Habib</div><p class="note2">Names and details are invented. The structure is the point: what happened, why, what stopped it, what is changing, what I need, when you hear next.</p>`}
+
+const TABS=[["overview","Start here"],["gate","Release gate"],["book","Book of accounts"],["production","Production patterns"],["enterprise","Enterprise pitch"]];
 function nav(){const id=(location.hash||"#overview").slice(1);const t=TABS.find(x=>x[0]===id)?id:"overview";
  $("nav").innerHTML=TABS.map(([k,n])=>`<button role="tab" aria-selected="${k===t}" data-k="${k}">${n}</button>`).join("");
  $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{location.hash=b.dataset.k});
@@ -190,7 +241,7 @@ let aud="eng";function renderAud(){$("aud").innerHTML=Object.entries(AUD).map(([
 const IN=[["rel","Releases per year",12,200,48,1,v=>v],["esc","Share of releases that ship a customer-visible regression, without evals",0.01,0.5,0.15,0.01,v=>pct(v)],["catch","Share of those the gate would catch",0.1,1,0.7,0.05,v=>pct(v)],["cost","Cost of one customer-visible incident ($)",5000,500000,60000,5000,v=>"$"+v.toLocaleString()],["hrs","Manual QA hours per release today",2,120,24,1,v=>v+" h"],["rate","Loaded engineering cost ($/hour)",50,300,120,5,v=>"$"+v],["auto","Share of that QA the evals replace",0.1,0.9,0.5,0.05,v=>pct(v)],["plat","Annual platform and engagement cost ($)",10000,1000000,150000,10000,v=>"$"+v.toLocaleString()]];
 const val={};function renderROI(){$("roi-in").innerHTML="<b>Change any number</b>"+IN.map(([k,l,mn,mx,d,st,f])=>{val[k]=val[k]??d;return`<div class="slider"><label for="r-${k}">${l}</label><input id="r-${k}" type="range" min="${mn}" max="${mx}" step="${st}" value="${val[k]}"><output id="o-${k}">${f(val[k])}</output></div>`}).join("");
  IN.forEach(([k,,,,,,f])=>{$("r-"+k).oninput=e=>{val[k]=+e.target.value;$("o-"+k).textContent=f(val[k]);calc()}});calc()}
-function calc(){const v=val,inc=v.rel*v.esc*v.catch,avoid=inc*v.cost,hrs=v.rel*v.hrs*v.auto,save=hrs*v.rate,tot=avoid+save,net=tot-v.plat;
- $("roi-out").innerHTML=`<b>What it adds up to</b><p class="big">${net>=0?"+":"-"}$${Math.abs(Math.round(net)).toLocaleString()} <small style="font-size:14px;font-weight:400">net per year</small></p><ul class="t"><li>${inc.toFixed(1)} incidents avoided per year, worth $${Math.round(avoid).toLocaleString()}</li><li>${Math.round(hrs).toLocaleString()} QA hours returned, worth $${Math.round(save).toLocaleString()}</li><li>Platform and engagement cost: $${v.plat.toLocaleString()}</li><li>Payback: ${tot>0?(v.plat/tot*12).toFixed(1)+" months":"not within a year"}</li></ul><p class="note">Avoided incidents = releases × share that regress × share the gate catches. Hours returned = releases × QA hours × share replaced. Nothing else is counted: no faster time to market, no churn effect. Those are conversations, not formulas.</p>`}
-nav();render();renderBook();renderProd();renderAud();renderROI();
+function calc(){const v=val,r=roiCalc(v),inc=r.incidents,avoid=r.avoid,hrs=r.hours,save=r.save,net=r.net;
+ $("roi-out").innerHTML=`<b>What it adds up to</b><p class="big">${net>=0?"+":"-"}$${Math.abs(Math.round(net)).toLocaleString()} <small style="font-size:14px;font-weight:400">net per year</small></p><ul class="t"><li>${inc.toFixed(1)} incidents avoided per year, worth $${Math.round(avoid).toLocaleString()}</li><li>${Math.round(hrs).toLocaleString()} QA hours returned, worth $${Math.round(save).toLocaleString()}</li><li>Platform and engagement cost: $${v.plat.toLocaleString()}</li><li>Payback: ${r.paybackMonths!==null?r.paybackMonths.toFixed(1)+" months":"none: with these numbers the benefits do not cover the cost"}</li></ul><p class="note">Avoided incidents = releases × share that regress × share the gate catches. Hours returned = releases × QA hours × share replaced. Nothing else is counted: no faster time to market, no churn effect. Those are conversations, not formulas.</p>`}
+renderDecide();nav();render();renderBook();renderProd();renderAud();renderROI();
 </script></body></html>
